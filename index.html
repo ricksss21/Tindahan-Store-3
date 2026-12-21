@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#27402f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+    <title>Tindahan - Sari-Sari Store Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
+
+    <!-- styles -->
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/screens.css" />
+    <link rel="stylesheet" href="css/game.css" />
+    <link rel="stylesheet" href="css/cute.css" />
+  </head>
+  <body>
+    <main id="app"></main>
+
+    <!-- code (the ORDER matters: each file uses the ones above it) -->
+    <script src="js/config.js"></script>
+    <!-- everything you can edit -->
+    <script src="js/util.js"></script>
+    <!-- small helpers -->
+    <script src="js/state.js"></script>
+    <!-- saved game -->
+    <script src="js/audio.js"></script>
+    <!-- music + sounds -->
+    <script src="js/portraits.js"></script>
+    <!-- customer drawings -->
+    <script src="js/storefront.js"></script>
+    <!-- store look, clock, counter -->
+    <script src="js/screens.js"></script>
+    <!-- menu, hub, shops, setup, receipt -->
+    <script src="js/game.js"></script>
+    <!-- the store day -->
+    <script src="js/main.js"></script>
+    <!-- start -->
+
+    <script>
+      // lets the game install on Android and work offline
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      }
+    </script>
+  </body>
+</html>

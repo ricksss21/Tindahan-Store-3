@@ -1,0 +1,1244 @@
+/* ==========================================================================
+   GAME  -  the store front, slanted counter, clock, items panel, register pop-up
+   (the same .store is also used as the small preview in Shops: .store.mini)
+   ========================================================================== */
+
+/* ---------------------------------------------------------------
+   1. SCREEN LAYOUT  (landscape phone first: store on the left, items on the right)
+   --------------------------------------------------------------- */
+.game {
+  height: 100vh;
+  height: 100dvh;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 4px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gbar {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  color: var(--paper);
+  font-size: 15px;
+  background: linear-gradient(#53392a, #3a281c);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.gbar .btn.sm {
+  padding: 3px 12px;
+}
+.gtime {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+.gtime b {
+  font-family: "Courier New", monospace;
+  font-size: 17px;
+  background: #0b2418;
+  color: #9fffb4;
+  padding: 0 8px;
+  border: 2px solid #111;
+  border-radius: 3px;
+}
+.gtime small {
+  font-size: 10px;
+  color: #e9dcc0;
+}
+
+.gstage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.gleft {
+  min-height: 0;
+  display: flex;
+}
+.gright {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* ---------------------------------------------------------------
+   2. THE STORE FRONT
+   --------------------------------------------------------------- */
+.store {
+  position: relative;
+  min-width: 0;
+  border: 5px solid #3a281a;
+  border-radius: 6px;
+  overflow: hidden;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 5px), linear-gradient(#4a6d5b, #35523f);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.store .sign {
+  position: relative;
+  border-width: 0 0 4px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+.awning {
+  position: relative;
+  z-index: 2;
+  height: 26px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.25), transparent 35%, rgba(255, 255, 255, 0.12) 60%, rgba(0, 0, 0, 0.3)),
+    repeating-linear-gradient(90deg, #a8322b 0 40px, #efe6d3 40px 80px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.35);
+}
+.banner {
+  height: 30px;
+  position: relative;
+  z-index: 1;
+}
+.banner.flags {
+  display: flex;
+  gap: 3px;
+  padding: 0 6px;
+  border-top: 3px solid #3a281a;
+  background: rgba(0, 0, 0, 0.18);
+}
+.banner.flags i {
+  flex: 1;
+  height: 26px;
+  background: linear-gradient(rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.18)), var(--c);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.banner.text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Oswald", Impact, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  border-top: 2px solid #3a281a;
+  border-bottom: 2px solid #3a281a;
+  box-shadow: inset 0 -6px 8px rgba(0, 0, 0, 0.2);
+}
+.wd {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  transform-origin: 50% 0;
+  animation: sway 3.4s ease-in-out infinite;
+}
+.wd.l {
+  left: 10px;
+}
+.wd.r {
+  right: 10px;
+  animation-delay: 0.9s;
+}
+.wd .px,
+.wd .emo {
+  width: 34px;
+  height: 34px;
+  font-size: 28px;
+  line-height: 34px;
+}
+@keyframes sway {
+  50% {
+    transform: translateY(-50%) rotate(8deg);
+  }
+}
+
+/* ----- The window (street + customer) ----- */
+.window {
+  position: relative;
+  height: 410px;
+  margin: 14px 16px;
+  border: 10px solid #4a3321;
+  border-radius: 3px;
+  overflow: hidden;
+  container-type: size; /* lets the customer and bubble scale with the window height (cqh units) */
+  background:
+    url(../assets/images/ui/street.png) center / cover,
+    radial-gradient(ellipse 80px 30px at 18% 64%, rgba(60, 70, 60, 0.45), transparent),
+    radial-gradient(ellipse 120px 50px at 78% 60%, rgba(80, 90, 80, 0.4), transparent),
+    linear-gradient(#a9d3e8 0, #dcebf1 50%, #b4a78d 50%, #8d826d 100%);
+  box-shadow:
+    0 0 0 2px #2b1d12,
+    inset 0 0 30px rgba(0, 0, 0, 0.45),
+    0 4px 10px rgba(0, 0, 0, 0.4);
+}
+.window.evening {
+  background:
+    url(../assets/images/ui/street-evening.png) center / cover,
+    radial-gradient(ellipse 60px 40px at 22% 62%, rgba(255, 200, 120, 0.55), transparent),
+    radial-gradient(ellipse 50px 36px at 74% 60%, rgba(255, 190, 110, 0.5), transparent),
+    linear-gradient(#262c5c 0, #b96a52 56%, #4b403b 56%, #2d2826 100%);
+}
+.window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.16) 38% 46%,
+    transparent 46% 54%,
+    rgba(255, 255, 255, 0.1) 54% 58%,
+    transparent 58%
+  );
+}
+
+/* glass / screen wire / lights are drawn OVER the window ... */
+.window .lights,
+.window .glassfx,
+.window .screenwire {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+.window .glassfx,
+.window .screenwire {
+  inset: 0;
+}
+.window .lights {
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  justify-content: space-around;
+  border-top: 2px solid #1b1b1b;
+}
+.lights i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 8px 2px var(--c);
+  margin-top: 1px;
+  animation: twinkle 1.6s ease-in-out infinite;
+}
+.lights i:nth-child(even) {
+  margin-top: 8px;
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.4;
+  }
+}
+.screenwire {
+  background:
+    repeating-linear-gradient(0deg, var(--sw) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, var(--sw) 0 1px, transparent 1px 5px);
+  box-shadow:
+    inset 0 0 0 5px var(--swf),
+    inset 0 0 0 6px rgba(255, 255, 255, 0.12);
+}
+.glassfx .board {
+  position: absolute;
+  top: 24px;
+  left: 20px;
+  min-width: 62px;
+  padding: 3px 10px;
+  text-align: center;
+  background: linear-gradient(#27443a, #1b3128);
+  color: #f4efe1;
+  border: 3px solid #c9a974;
+  border-radius: 2px;
+  font-family: "Oswald", Impact, sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.45),
+    inset 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+/* ... but while a customer is at the window, a small SERVICE GAP opens in the middle (glass / wire not shown there) */
+.gapframe {
+  display: none;
+  position: absolute;
+  left: 26%;
+  right: 26%;
+  top: 38%;
+  bottom: 0;
+  z-index: 2;
+  pointer-events: none;
+  border: 6px solid #4a3321;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  box-shadow:
+    0 0 0 2px #2b1d12,
+    inset 0 0 14px rgba(0, 0, 0, 0.35);
+}
+.window.hasc .gapframe {
+  display: block;
+}
+.window.hasc .glassfx,
+.window.hasc .screenwire {
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 26% 38%, 26% 100%, 74% 100%, 74% 38%, 26% 38%);
+}
+
+/* ----- Customer + speech bubble ----- */
+.actorbox {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.actor {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  animation: walk 0.6s ease-out;
+}
+@keyframes walk {
+  from {
+    transform: translateX(-120%);
+  }
+}
+.cust {
+  --ph: 54cqh;
+  display: block;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.4));
+}
+.cust .emo {
+  width: 110px;
+  height: 110px;
+  font-size: 88px;
+  line-height: 110px;
+}
+.portrait,
+.pimg {
+  display: block;
+  height: var(--ph);
+  width: auto;
+  margin: 0 auto;
+}
+.pimg {
+  image-rendering: pixelated;
+}
+
+.bubble {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(320px, 94%);
+  padding: 5px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  font-size: clamp(11px, 2.7vh, 14px);
+  line-height: 1.2;
+  background: #fffdf6;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  border-radius: 10px;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+}
+.bubble[data-c] {
+  cursor: pointer;
+}
+.bubble::before,
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  border: solid transparent;
+  border-bottom: 0;
+}
+.bubble::before {
+  bottom: -12px;
+  margin-left: -11px;
+  border-width: 11px;
+  border-top-color: rgba(0, 0, 0, 0.4);
+}
+.bubble::after {
+  bottom: -10px;
+  margin-left: -10px;
+  border-width: 10px;
+  border-top-color: #fffdf6;
+}
+.bubble b {
+  font-size: 1.05em;
+}
+.want {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.bubble span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.bubble .px,
+.bubble .emo {
+  width: clamp(18px, 4.4vh, 28px);
+  height: clamp(18px, 4.4vh, 28px);
+  font-size: clamp(14px, 3.4vh, 22px);
+  line-height: clamp(18px, 4.4vh, 28px);
+  margin: 0;
+}
+.bubble .out {
+  opacity: 0.8;
+}
+.bubble .out .px,
+.bubble .out .emo {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+.bubble em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: #a8322b;
+  border-radius: 3px;
+  padding: 0 5px;
+  margin-left: 2px;
+}
+.bubble i.fr {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: #2f7050;
+  border-radius: 3px;
+  padding: 0 4px;
+}
+.bubble .warn {
+  color: #a8322b;
+  font-weight: 700;
+}
+.say {
+  text-wrap: balance;
+}
+.choice {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+.cb {
+  font: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 2px 18px;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(#3d8a5e, #2b6a47);
+  border: 1px solid #17402b;
+  border-radius: 4px;
+  box-shadow:
+    0 2px 0 #17402b,
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.cb:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ---------------------------------------------------------------
+   3. THE SLANTED COUNTER  (top surface is tilted back like a real counter)
+   --------------------------------------------------------------- */
+.store {
+  --cu: clamp(34px, 11vh, 84px);
+} /* --cu = size of things standing on the counter (clock, cooler, decorations) */
+.counter {
+  position: relative;
+  flex: none;
+  height: 96px;
+  background: linear-gradient(#26382d, #1b2a21);
+  border-top: 4px solid #2a1c0e;
+}
+.cplane {
+  position: absolute;
+  inset: 0 0 34% 0;
+  overflow: hidden;
+}
+.ctop {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  top: 0;
+  bottom: 0;
+  transform-origin: 50% 100%;
+  transform: perspective(140px) rotateX(40deg); /* <- the slant: change 40deg for more / less tilt */
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0 2px, transparent 2px 44px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 13px), linear-gradient(#b0824c, #8b6039);
+}
+.cfront {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36%;
+  border-top: 3px solid #c79a62; /* shiny front edge */
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0 2px, transparent 2px 84px), linear-gradient(#6b4524, #47301a);
+  box-shadow: inset 0 6px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* things standing on the counter: decorations (left), square clock (middle), coolers (right) */
+.props {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 30%;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  pointer-events: none;
+}
+.props > * {
+  pointer-events: auto;
+}
+.cdeco {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+}
+.cdeco .px,
+.cdeco .emo {
+  width: var(--cu);
+  height: var(--cu);
+  font-size: calc(var(--cu) * 0.72);
+  line-height: var(--cu);
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.4));
+}
+.cdeco .px {
+  image-rendering: auto;
+}
+.clockwrap {
+  flex: none;
+  height: var(--cu);
+}
+.sqclock {
+  display: block;
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45));
+}
+.cools {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+/* mini cooler standing on the counter (tap = open the Drinks tab) */
+.mcool {
+  position: relative;
+  font: inherit;
+  cursor: pointer;
+  flex: none;
+  padding: 0;
+  width: calc(var(--cu) * 0.78);
+  height: calc(var(--cu) * 1.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  background: linear-gradient(#e8f3f8, #b8d8e8);
+  border: 2px solid #f1f6f8;
+  border-radius: 5px;
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.45),
+    inset 0 0 6px rgba(255, 255, 255, 0.6);
+}
+.mclid {
+  position: absolute;
+  top: -4px;
+  left: -2px;
+  right: -2px;
+  height: 6px;
+  border-radius: 3px;
+  background: #c4392f;
+}
+.mcglass {
+  flex: 1;
+  width: 86%;
+  margin-top: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  background: rgba(20, 70, 100, 0.25);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.mcglass .px,
+.mcglass .emo {
+  width: calc(var(--cu) * 0.26);
+  height: calc(var(--cu) * 0.26);
+  font-size: calc(var(--cu) * 0.2);
+  line-height: calc(var(--cu) * 0.26);
+  margin: 0;
+}
+.mcool small {
+  font-size: calc(var(--cu) * 0.17);
+  font-weight: 700;
+  color: #12384c;
+  line-height: 1.4;
+}
+
+/* "End Day" button (shows when everything is sold out) */
+.endwrap {
+  position: absolute;
+  left: 50%;
+  top: -22px;
+  transform: translateX(-50%);
+  z-index: 6;
+}
+.endbtn {
+  min-width: 0;
+  font-size: 14px;
+  padding: 4px 18px;
+  white-space: nowrap;
+  color: #2a1a08;
+  text-shadow: none;
+  background: linear-gradient(#e0b633, #b98a14);
+  border-color: #6a4b07;
+  box-shadow:
+    0 3px 0 #6a4b07,
+    0 6px 12px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* ----- fit the store into the game screen ----- */
+.store.live {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.store.live .window {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  margin: 5px 8px;
+  border-width: 6px;
+}
+.store.live .counter {
+  height: auto;
+  flex: 0 0 clamp(64px, 26%, 150px);
+}
+.store.live .sign {
+  font-size: clamp(12px, 3.2vh, 20px);
+  padding: 2px 10px;
+}
+.store.live .awning {
+  height: clamp(8px, 2.4vh, 20px);
+}
+.store.live .banner {
+  height: clamp(14px, 3.4vh, 28px);
+}
+.store.live .banner.flags i {
+  height: clamp(12px, 3vh, 24px);
+}
+.store.live .banner.text {
+  font-size: clamp(10px, 2.4vh, 15px);
+}
+
+/* ----- the small preview in Shops ----- */
+.store.mini {
+  --cu: 40px;
+}
+.store.mini .window {
+  height: 200px;
+  margin: 8px 10px;
+}
+.store.mini .counter {
+  height: 84px;
+}
+.store.mini .sign {
+  font-size: 15px;
+  padding: 6px 10px;
+}
+.store.mini .banner {
+  height: 26px;
+}
+.store.mini .banner.flags i {
+  height: 22px;
+}
+.store.mini .banner.text {
+  font-size: 13px;
+}
+.store.mini .glassfx .board {
+  top: 20px;
+  left: 14px;
+  font-size: 11px;
+  min-width: 52px;
+}
+.store.mini .wd .px,
+.store.mini .wd .emo {
+  width: 26px;
+  height: 26px;
+  font-size: 21px;
+  line-height: 26px;
+}
+.store.mini .gapframe {
+  border-width: 4px;
+}
+
+/* ---------------------------------------------------------------
+   4. ITEMS PANEL (right side): tabs + shelf + order tray
+   --------------------------------------------------------------- */
+.tabs {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tabs .pill {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 9px;
+  font-size: 13px;
+}
+.gitems {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px;
+  border: 3px solid #3a2714;
+  border-radius: 8px;
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 9px), linear-gradient(#8b6039, #68431f);
+  --tw: 84px;
+}
+.gitems .hint {
+  color: #f6efdf;
+  margin-top: 6px;
+}
+.igrid,
+.cdoor {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--tw), 1fr));
+  gap: 6px;
+  align-content: start;
+}
+
+/* one item on the shelf */
+.slot {
+  position: relative;
+  font: inherit;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.1;
+  min-height: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1px;
+  padding: 4px 2px;
+  background: linear-gradient(#fffdf8, #f0e6d0);
+  border: 1px solid #4b3220;
+  border-radius: 6px;
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 #fff;
+}
+.slot:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.slot:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.slot .px,
+.slot .emo {
+  width: 34px;
+  height: 34px;
+  font-size: 27px;
+  line-height: 34px;
+  margin: 0;
+}
+.slot b {
+  font-size: 11px;
+}
+.slot small {
+  font-size: 10px;
+  font-weight: 600;
+  color: #5a4634;
+}
+.tagp {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: #d6342c;
+  border-radius: 3px;
+  padding: 1px 5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  z-index: 3;
+}
+
+/* CANDY lives in a glass JAR with a lid */
+.slot.jar,
+.slot.bin {
+  background: rgba(35, 20, 8, 0.38);
+  border-color: rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+}
+.slot.jar b,
+.slot.bin b {
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+.slot.jar small,
+.slot.bin small {
+  color: #f1dfbf;
+}
+.jlid {
+  width: 46%;
+  height: 8px;
+  margin-top: 2px;
+  border-radius: 3px 3px 0 0;
+  border: 1px solid #5d4208;
+  background: linear-gradient(90deg, #f0cc5d, #c9971f 60%, #a87a12);
+}
+.jbody {
+  width: 72%;
+  height: 46px;
+  padding: 2px;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-content: flex-start;
+  justify-content: center; /* icons pile up from the bottom */
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-top-width: 1px;
+  border-radius: 7px 7px 14px 14px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.5),
+    rgba(180, 220, 235, 0.3) 35%,
+    rgba(255, 255, 255, 0.15) 70%,
+    rgba(255, 255, 255, 0.45)
+  );
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.2);
+}
+.jbody .px,
+.jbody .emo {
+  width: 17px;
+  height: 17px;
+  font-size: 14px;
+  line-height: 17px;
+  margin: -2px -1px;
+}
+
+/* JUNKFOOD sits in a woven BASKET */
+.binfill {
+  position: relative;
+  z-index: 1;
+  height: 32px;
+  margin-bottom: -12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.binfill .px,
+.binfill .emo {
+  width: 26px;
+  height: 26px;
+  font-size: 20px;
+  line-height: 26px;
+  margin: 0 -5px;
+  transform: rotate(-8deg);
+}
+.binfill > :nth-child(even) {
+  transform: rotate(9deg) translateY(-4px);
+}
+.binbody {
+  width: 86%;
+  height: 22px;
+  border: 2px solid #5d3c18;
+  border-radius: 3px 3px 12px 12px;
+  background: repeating-linear-gradient(45deg, #b8813f 0 5px, #8c5c26 5px 10px);
+  box-shadow:
+    inset 0 3px 0 #d8a35c,
+    0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* DRINKS: coolers with a glass door */
+.cooler {
+  margin-bottom: 8px;
+  padding: 5px;
+  border: 4px solid #dfe9ee;
+  border-radius: 10px;
+  background: linear-gradient(#cfe9f6, #9fc9de);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.4),
+    inset 0 0 16px rgba(255, 255, 255, 0.5);
+}
+.chead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 0 2px 4px;
+  font-family: "Oswald", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  font-size: 13px;
+  color: #12384c;
+}
+.chead small {
+  font-family: Inter, sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  font-size: 11px;
+  text-align: right;
+}
+.cdoor .slot {
+  background: linear-gradient(#fff, #e4f1f7);
+  border-color: #3b6b82;
+}
+
+/* ----- order tray ----- */
+.tray {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: #9fffb4;
+  font-family: "Courier New", monospace;
+  background: linear-gradient(#2b2b2b, #181818);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+.tlines {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  overflow-x: auto;
+  font-size: 12px;
+}
+.tlines i {
+  font-size: 12px;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+.tchip {
+  font: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+  color: #9fffb4;
+  cursor: pointer;
+  background: #0f2f20;
+  border: 1px solid #2f7050;
+  border-radius: 12px;
+  padding: 4px 9px;
+}
+.tact {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ttot {
+  font-size: 12px;
+}
+.ttot b {
+  font-size: 17px;
+}
+.tray .btn.sm {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+/* ---------------------------------------------------------------
+   5. CASH REGISTER POP-UP  (not on the counter: shows only after you gave the items)
+   --------------------------------------------------------------- */
+#regpop:empty {
+  display: none;
+}
+.regback {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  background: rgba(0, 0, 0, 0.55);
+}
+.reg {
+  width: min(96vw, 660px);
+  max-height: 96vh;
+  max-height: 96dvh;
+  overflow: auto;
+  padding: 8px 10px;
+  color: #9fffb4;
+  font-family: "Courier New", monospace;
+  background: linear-gradient(#2b2b2b, #141414);
+  border: 2px solid #000;
+  border-radius: 12px;
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.reghead {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+.regbody {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.lcd {
+  padding: 8px;
+  border-radius: 4px;
+  background: linear-gradient(#0b2418, #0f2f20);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.8);
+}
+.lines {
+  min-height: 30px;
+  max-height: 80px;
+  overflow: auto;
+}
+.ln {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.tot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3px;
+  border-top: 1px dashed #9fffb4;
+  font-size: 17px;
+}
+.paynote {
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px dashed #ffd37a;
+  color: #ffd37a;
+  font-size: 13px;
+}
+.regkeys {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.key {
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 9px 0;
+  cursor: pointer;
+  border: 1px solid #111;
+  border-radius: 4px;
+  background: linear-gradient(#f3ead6, #d8ccb2);
+  box-shadow: 0 2px 0 #000;
+}
+.key:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.reg .row {
+  flex-wrap: nowrap;
+}
+.reg .btn {
+  min-width: 0;
+  flex: 1;
+  padding: 9px 6px;
+  font-size: 15px;
+}
+@media (max-width: 520px) {
+  .regbody {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------
+   6. PHONES
+   --------------------------------------------------------------- */
+.btn,
+.pill,
+.slot,
+.key,
+.cb,
+.tchip,
+.mcool {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* phone in LANDSCAPE: everything is tighter so the whole store fits without scrolling */
+@media (max-height: 520px) {
+  .game {
+    padding: 2px 4px;
+    gap: 2px;
+  }
+  .gbar {
+    padding: 1px 8px;
+    font-size: 14px;
+  }
+  .gbar .btn.sm {
+    font-size: 13px;
+    padding: 2px 10px;
+  }
+  .gtime b {
+    font-size: 15px;
+  }
+  .gstage {
+    gap: 5px;
+  }
+  .store {
+    border-width: 3px;
+  }
+  .store.live .window {
+    margin: 3px 5px;
+    border-width: 4px;
+  }
+  .gitems {
+    --tw: 70px;
+    padding: 4px;
+  }
+  .slot {
+    min-height: 70px;
+  }
+  .tabs .pill {
+    padding: 3px 7px;
+    font-size: 12px;
+  }
+  .tray {
+    min-height: 38px;
+    padding: 3px 6px;
+  }
+  .reg {
+    padding: 6px 8px;
+  }
+  .key {
+    padding: 6px 0;
+  }
+  .reg .btn {
+    padding: 6px;
+  }
+  .endwrap {
+    top: -18px;
+  }
+}
+/* very short screens (small phones): hide the long tab names, keep the emoji */
+@media (max-height: 400px) {
+  .tabs .pill span {
+    display: none;
+  }
+  .gitems {
+    --tw: 66px;
+  }
+}
+/* wide screens (desktop): bigger tiles */
+@media (min-height: 700px) and (min-width: 1000px) {
+  .gitems {
+    --tw: 112px;
+  }
+  .slot {
+    min-height: 104px;
+  }
+  .slot .px,
+  .slot .emo {
+    width: 44px;
+    height: 44px;
+    font-size: 36px;
+    line-height: 44px;
+  }
+  .slot b {
+    font-size: 13px;
+  }
+  .slot small {
+    font-size: 12px;
+  }
+  .jbody {
+    height: 62px;
+  }
+  .jbody .px,
+  .jbody .emo {
+    width: 22px;
+    height: 22px;
+    font-size: 18px;
+    line-height: 22px;
+  }
+  .binfill .px,
+  .binfill .emo {
+    width: 32px;
+    height: 32px;
+    font-size: 25px;
+    line-height: 32px;
+  }
+  .counter {
+    height: 130px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .actor,
+  .wd,
+  .lights i {
+    animation: none;
+  }
+}
+
+/* ===== Cute cartoon style ===== */
+.mcool, .mcool:active { background: none; border: 0; box-shadow: none; padding: 0; overflow: visible; }
+.mcool svg { width: 100%; height: 100%; display: block; }
+.reg { background: var(--paper); border: 4px solid #4a2c2a; border-radius: 22px; box-shadow: 0 6px 0 #4a2c2a; color: var(--ink); }
+.reg .reghead { background: var(--sign); color: var(--ink); border: 0; border-radius: 12px; padding: 8px 12px; }
+.reg .reghead * { color: var(--ink); }
+.reg .lcd { background: #fffaf0; border: 3px solid #4a2c2a; border-radius: 14px; box-shadow: none; font-family: inherit; }
+.reg .lcd, .reg .lcd * { color: var(--ink); text-shadow: none; }
+.reg .lcd .paynote { color: var(--red); }
+.reg .key { background: #ffe3a3; color: var(--ink); border: 3px solid #4a2c2a; border-radius: 12px; box-shadow: 0 3px 0 #4a2c2a; }
+.reg .key:active { transform: translateY(3px); box-shadow: none; }
+.btn, .card, .panel, .bubble { border: 3px solid #4a2c2a; border-radius: 16px; }
+.cartbar { position: sticky; bottom: 0; z-index: 5; margin-top: 12px; padding: 10px; background: var(--paper); color: var(--ink); border: 3px solid #4a2c2a; border-radius: 16px; }
+.cartlist { display: flex; flex-wrap: wrap; gap: 6px; max-height: 76px; overflow-y: auto; }
+.cartact { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }

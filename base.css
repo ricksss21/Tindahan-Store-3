@@ -1,0 +1,281 @@
+/* ==========================================================================
+   BASE  -  colors, fonts, buttons, panels (shared by every screen)
+   ========================================================================== */
+
+:root {
+  --wall: #3f6050;
+  --wall2: #27402f;
+  --sign: #e3b42a;
+  --red: #a8322b;
+  --wood: #80573a;
+  --wood2: #45301f;
+  --paper: #f6efdf;
+  --ink: #241a14;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  background:
+    url(../assets/images/ui/background.png) center / cover fixed,
+    radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, 0.1), transparent 60%),
+    linear-gradient(#2d4a3b, #18281f) fixed;
+  /* phone friendly: no double-tap zoom, no blue tap flash, no pull-to-refresh */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: contain;
+}
+body.ingame {
+  overflow: hidden;
+}
+
+/* ----- Titles / signs ----- */
+.sign,
+.pagetitle,
+.phead,
+.typehead {
+  font-family: "Oswald", "Arial Narrow", Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.sign {
+  background: linear-gradient(#3078fe, #d6a31c);
+  color: lab(15.59% 9.56 22.67);
+  border: 3px solid #3a2616;
+  outline: 1px solid rgba(255, 255, 255, 0.35);
+  outline-offset: -6px;
+  font-weight: 700;
+  padding: 8px 18px;
+  text-align: center;
+  font-size: 20px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+.sign.big {
+  font-size: clamp(26px, 7vw, 60px);
+  padding: 14px 32px;
+  transform: rotate(-1deg);
+  letter-spacing: 0.14em;
+}
+.pagetitle {
+  color: var(--paper);
+  margin: 8px 0;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.tag {
+  color: var(--paper);
+  margin: 0 0 12px;
+  font-size: 17px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* ----- Buttons ----- */
+.btn {
+  font: inherit;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: linear-gradient(#bf4136, #962a22);
+  border: 1px solid #4f1511;
+  border-radius: 6px;
+  padding: 8px 24px;
+  min-width: 200px;
+  cursor: pointer;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 3px 0 #4f1511,
+    0 6px 10px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.btn:hover {
+  filter: brightness(1.08);
+}
+.btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #4f1511,
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+}
+.btn.alt {
+  background: linear-gradient(#fbf6ea, #e6dcc4);
+  color: var(--ink);
+  border-color: #6d5337;
+  text-shadow: none;
+  box-shadow:
+    0 3px 0 #6d5337,
+    0 6px 10px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 #fff;
+}
+.btn.sm {
+  font-size: 14px;
+  padding: 4px 12px;
+  min-width: 0;
+  box-shadow:
+    0 2px 0 #4f1511,
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.btn.alt.sm {
+  box-shadow:
+    0 2px 0 #6d5337,
+    inset 0 1px 0 #fff;
+}
+.btn.go {
+  display: block;
+  margin: 16px auto 0;
+  font-size: 24px;
+}
+.btn.big {
+  font-size: 24px;
+  padding: 12px 24px;
+}
+.btn:focus-visible,
+.slot:focus-visible,
+.key:focus-visible,
+.pill:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ----- Top bar and panels ----- */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(#53392a, #3a281c);
+  color: var(--paper);
+  padding: 8px 14px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 18px;
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.money {
+  color: #f2cc4a;
+  font-variant-numeric: tabular-nums;
+}
+.panel {
+  background: linear-gradient(#fbf6ea, #f1e8d3);
+  border: 1px solid #5b432c;
+  padding: 14px;
+  border-radius: 8px;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+.panel + .panel {
+  margin-top: 12px;
+}
+
+/* ----- Pictures: pixel art or emoji ----- */
+.px,
+.emo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  margin: 0 auto;
+}
+.emo {
+  font-size: 50px;
+  line-height: 64px;
+  display: block;
+  text-align: center;
+  image-rendering: auto;
+}
+
+/* ----- Small things ----- */
+.suki {
+  background: var(--sign);
+  padding: 0 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+}
+.hint {
+  margin: 0 0 8px;
+  color: #5a4634;
+  font-size: 14px;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 70;
+  background: rgba(28, 20, 14, 0.95);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* ----- Pause menu ----- */
+#pause {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  overflow: auto;
+}
+.pbox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  min-width: min(86vw, 340px);
+  max-height: 96dvh;
+  overflow: auto;
+}
+.pbox .opt {
+  width: 100%;
+}
+
+/* ----- "Rotate your phone" (only while playing in portrait on a phone) ----- */
+#rotate {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: #18281f;
+  color: #fff;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 22px;
+  line-height: 1.6;
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  body.ingame #rotate {
+    display: flex;
+  }
+}
